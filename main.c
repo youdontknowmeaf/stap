@@ -14,16 +14,9 @@ int main(int argc, char *argv[]) {
 	}
 		
 	if (access(argv[1], F_OK) == 0) {
-	char *ext = strrchr(argv[1], '.');
-	if (!ext) {
-    		puts("No file extension found.");
-	} else if(strcmp(ext+1, "mp3") == 0 || 
-		  strcmp(ext+1, "wav") == 0 ||
-		  strcmp(ext+1, "flac") == 0 ) {
-    		ma_engine_play_sound(&engine, argv[1], NULL);
+ma_engine_play_sound(&engine, argv[1], NULL);
                 printf("Press enter to stop playing.");
                 getchar();
-	} else { puts("Unknown/Unsupported file extension"); }
 	} else {
 		puts("File doesn't exist.");
 	}
